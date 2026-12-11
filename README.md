@@ -1,9 +1,8 @@
 # clip-rknn-android
-<<<<<<< HEAD
 
 在 Android + Rockchip NPU（RKNN）上做 **CLIP 模型离线特征提取 + 零样本注册分类** 的最小实现。
 
-拍照 → 提 512 维特征 → 存成类中心 → 下次直接认。**全程不联网、不训练、不开源任何模型文件**。
+拍照 → 提 512 维特征 → 存成类中心 → 下次直接认。**全程不联网、不训练、不附带任何模型文件。**
 
 适用于任何 CLIP 图像编码器（MobileCLIP-S0/S1/S2、OpenAI CLIP ViT-B/32、Chinese-CLIP、SigLIP 的 image encoder……），只要转成 RKNN 就行。
 
@@ -64,7 +63,7 @@ clip-rknn-android/
 > ⚠️ **这套约定和大部分 CLIP 官方预处理不同。** 官方是「resize 短边 224~336 + center crop 224，再 /255 加 mean/std 归一化」，那部分通常被烤进 RKNN 模型里了。所以：
 >
 > - 你的 rknn 如果是**转换时已内置归一化**的 → 保持现状，直接把 0~255 送进去；
-> - 你的 rknn 输入是 **224** 的 → 把 `clip_encoder.cpp` 顶部 `kResizeShortSide` / `kCropSize` 改成 `224`；
+> - 你的 rknn 输入是 **224** 的 → crop 尺寸会自动跟随模型输入边长，无需手动改；
 > - 如果模型**没内置归一化** → 在 `clip_preprocess()` 输出后补 `(v/255 - mean)/std`。
 >
 > 判断方法：拿一张纯红图和一张纯蓝图分别提特征，如果两者相似度过高（>0.99）或明显异常，说明预处理不匹配。
@@ -196,6 +195,3 @@ centers/
 代码 MIT。`librknnrt.so` 来自 Rockchip SDK，遵循其原许可，不在本项目 MIT 范围内。
 
 **本项目不附带任何模型权重。** 你自行准备的模型（OpenAI CLIP、MobileCLIP 等）各自受其原始许可约束（OpenAI CLIP 为 MIT，Apple MobileCLIP 需查阅其条例）。
-=======
-On-device CLIP feature extraction and zero-shot class registration on Rockchip RKNN, fully offline.
->>>>>>> 53d9d89ee1f01bc957f13a4ac60becf1757bd7f5
