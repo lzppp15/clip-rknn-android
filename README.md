@@ -1,4 +1,5 @@
 # clip-rknn-android
+<<<<<<< HEAD
 
 在 Android + Rockchip NPU（RKNN）上做 **CLIP 模型离线特征提取 + 零样本注册分类** 的最小实现。
 
@@ -106,7 +107,9 @@ app/src/main/assets/mobileclip_encoder.rknn
 ```
 
 代码里 `ClipClassifier.stageAssetModel()` 首次运行会自动把它拷到 `filesDir/models/`。
-想换名字就改 `MainActivity.MODEL_ASSET` 和 `ClipClassifier.MODEL_ASSET`（两处要一致）。
+想换名字就改 `ClipClassifier.MODEL_ASSET` 这一个常量，demo 会自动跟着变。
+
+> **仓库不提供、也不托管任何模型文件。** 请按自己的模型和许可证自行转换，转换脚本不在本仓库范围内。
 
 > **librknnrt.so 版本必须和模型的 RKNN 版本匹配。** 本库带的是 RK3576 的运行时；RK3566 / RK3588 请从对应 SDK 替换 `library/src/main/jniLibs/arm64-v8a/librknnrt.so`。
 
@@ -193,3 +196,6 @@ centers/
 代码 MIT。`librknnrt.so` 来自 Rockchip SDK，遵循其原许可，不在本项目 MIT 范围内。
 
 **本项目不附带任何模型权重。** 你自行准备的模型（OpenAI CLIP、MobileCLIP 等）各自受其原始许可约束（OpenAI CLIP 为 MIT，Apple MobileCLIP 需查阅其条例）。
+=======
+On-device CLIP feature extraction and zero-shot class registration on Rockchip RKNN, fully offline.
+>>>>>>> 53d9d89ee1f01bc957f13a4ac60becf1757bd7f5
