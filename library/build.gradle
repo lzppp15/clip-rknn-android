@@ -1,0 +1,52 @@
+apply plugin: 'com.android.library'
+
+android {
+    namespace 'com.example.cliprknn'
+    compileSdkVersion 33
+
+    defaultConfig {
+        minSdkVersion 25
+        targetSdkVersion 33
+
+        ndk {
+            // CLIP 编码器只在 RK 64 位板子上跑，其余 ABI 没意义
+            abiFilters 'arm64-v8a'
+        }
+
+        externalNativeBuild {
+            cmake {
+                cppFlags '-std=c++14 -O2 -fexceptions'
+                arguments '-DANDROID_ARM_NEON=TRUE'
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    // rknn / bin 不要压缩，避免运行时还要解压
+    androidResources {
+        noCompress 'rknn'
+        noCompress 'bin'
+    }
+
+    externalNativeBuild {
+        cmake {
+            path 'CMakeLists.txt'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    ndkVersion '21.4.7075529'
+}
+
+dependencies {
+    // 只有核心 Android API，无第三方依赖
+}

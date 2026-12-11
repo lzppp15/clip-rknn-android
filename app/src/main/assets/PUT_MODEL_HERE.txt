@@ -1,0 +1,8 @@
+﻿模型文件体积大（100MB+）且有各自许可，不随仓库分发。
+
+把你自己转换好的 CLIP 图像编码器放这里，文件名必须是：
+
+    mobileclip_encoder.rknn
+
+想换名字就改 ClipClassifier.MODEL_ASSET（demo 会自动跟着变）。
+转换方法见根目录 README.md「放进模型」一节。

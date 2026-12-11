@@ -1,0 +1,29 @@
+# Build
+build/
+.gradle/
+.cxx/
+*.apk
+*.aab
+*.aar
+*.iml
+
+# IDE
+.idea/
+.DS_Store
+
+# 本地环境
+local.properties
+
+# 签名文件一律不进仓库
+*.jks
+*.keystore
+
+# ★ 模型权重不要提交（可达数百 MB）
+*.rknn
+*.onnx
+*.rknn_float
+*.pt
+*.pth
+
+# 运行时产生的类中心（用户数据，不进仓库）
+centers/
